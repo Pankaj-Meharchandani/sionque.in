@@ -3,338 +3,186 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sionque — Android apps, crafted with care</title>
-<meta name="description" content="Sionque is an independent Android app label: Waller, Lectro, Dazzle Launcher, Labroxy and Extension Box. Beautiful, focused, open-source apps.">
-<meta name="theme-color" content="#070812">
+<title>Sionque — Android apps by Pankaj Meharchandani</title>
+<meta name="description" content="Sionque is where Pankaj Meharchandani publishes his Android apps: Waller, Lectro, Dazzle Launcher, Labroxy and Extension Box. All open source.">
 <link rel="canonical" href="https://sionque.in/">
+<meta property="og:title" content="Sionque — Android apps by Pankaj Meharchandani">
+<meta property="og:description" content="Waller, Lectro, Dazzle Launcher, Labroxy and Extension Box. Open-source Android apps, built one at a time.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Sionque">
-<meta property="og:title" content="Sionque — Android apps, crafted with care">
-<meta property="og:description" content="Waller, Lectro, Dazzle Launcher, Labroxy and Extension Box — beautiful, focused, open-source Android apps.">
 <meta property="og:url" content="https://sionque.in/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Sionque — Android apps, crafted with care">
-<meta name="twitter:description" content="Beautiful, focused, open-source Android apps by Sionque.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7a59'/%3E%3Cstop offset='.5' stop-color='%23b45cff'/%3E%3Cstop offset='1' stop-color='%232dd4ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070812'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='url(%23g)'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a1714'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23f5efe6' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#070812; --bg2:#0b0c1d; --card:rgba(255,255,255,.045);
-    --card-border:rgba(255,255,255,.09); --text:#f4f4fb; --muted:#a7a9c3;
-    --faint:#767a99; --radius:22px;
-    --grad:linear-gradient(92deg,#ff7a59,#ff4d8d 32%,#b45cff 62%,#2dd4ff);
-    --max:1120px;
+    --paper:#f5efe6;
+    --ink:#1a1714;
+    --ink-soft:#4c463f;
+    --line:#d8cfc0;
+    --accent:#c2410c;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    background:var(--bg); color:var(--text); line-height:1.65;
-    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
   }
-  ::selection{background:#b45cff;color:#fff}
-  a{color:inherit}
-  :focus-visible{outline:2px solid #2dd4ff;outline-offset:3px;border-radius:6px}
-  .skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:.6rem 1rem;z-index:99;border-radius:0 0 10px 0}
-  .skip:focus{left:0}
-
-  /* ---------- ambient background ---------- */
-  .aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
-    radial-gradient(1100px 600px at 85% -10%,rgba(180,92,255,.20),transparent 60%),
-    radial-gradient(900px 550px at -10% 25%,rgba(255,77,141,.14),transparent 60%),
-    radial-gradient(1000px 700px at 50% 115%,rgba(45,212,255,.12),transparent 60%),
-    linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));}
-  .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;will-change:transform}
-  .blob.a{width:520px;height:520px;left:-160px;top:-180px;background:#ff4d8d;animation:drift 26s ease-in-out infinite alternate}
-  .blob.b{width:460px;height:460px;right:-140px;top:8%;background:#6d4dff;animation:drift 32s ease-in-out infinite alternate-reverse}
-  .blob.c{width:420px;height:420px;left:38%;bottom:-220px;background:#0e7ea8;animation:drift 38s ease-in-out infinite alternate}
-  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,50px) scale(1.12)}}
-  .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
-    background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:26px 26px;
-    mask-image:linear-gradient(180deg,black,transparent 70%);-webkit-mask-image:linear-gradient(180deg,black,transparent 70%)}
-
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 1.4rem}
-
-  /* ---------- nav ---------- */
-  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    background:rgba(7,8,18,.62);border-bottom:1px solid rgba(255,255,255,.06)}
-  nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
-  .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;font-weight:800;letter-spacing:.02em;font-size:1.12rem}
-  .brand svg{flex:none}
-  .navlinks{display:flex;align-items:center;gap:1.6rem;font-size:.95rem}
-  .navlinks a{color:var(--muted);text-decoration:none;transition:color .2s}
-  .navlinks a:hover{color:var(--text)}
-  .btn{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;font-weight:650;
-    padding:.62rem 1.15rem;border-radius:999px;border:1px solid var(--card-border);
-    background:rgba(255,255,255,.05);color:var(--text);transition:transform .2s,background .2s,border-color .2s}
-  .btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22)}
-  .btn.primary{background:var(--grad);border:none;color:#fff;box-shadow:0 10px 32px rgba(180,92,255,.35)}
-  .btn.primary:hover{box-shadow:0 14px 40px rgba(255,77,141,.4)}
-  .navlinks .btn{color:var(--text);padding:.48rem 1rem}
-  @media(max-width:640px){.navlinks a:not(.btn){display:none}}
-
-  /* ---------- hero ---------- */
-  .hero{padding:6.5rem 0 4.5rem;text-align:center}
-  .eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:650;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--muted);border:1px solid var(--card-border);
-    background:rgba(255,255,255,.04);padding:.42rem 1rem;border-radius:999px}
-  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--grad);box-shadow:0 0 12px #b45cff}
-  h1{font-size:clamp(2.9rem,8vw,5.6rem);line-height:1.04;font-weight:850;letter-spacing:-.03em;margin:1.6rem 0 1.2rem}
-  .grad-text{background:var(--grad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
-    color:transparent;animation:shift 9s ease-in-out infinite alternate}
-  @keyframes shift{from{background-position:0% 50%}to{background-position:100% 50%}}
-  .lede{max-width:640px;margin:0 auto;color:var(--muted);font-size:clamp(1.05rem,2.4vw,1.25rem)}
-  .cta{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;margin-top:2.4rem}
-  .cta .btn{padding:.85rem 1.7rem;font-size:1.02rem}
-
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:4.2rem auto 0;max-width:880px}
-  .stat{border:1px solid var(--card-border);background:var(--card);border-radius:var(--radius);padding:1.3rem .8rem}
-  .stat b{display:block;font-size:1.7rem;font-weight:800;letter-spacing:-.02em}
-  .stat span{color:var(--faint);font-size:.86rem}
-  @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
-
-  /* ---------- sections ---------- */
-  section{padding:4.5rem 0}
-  .sec-head{max-width:680px;margin-bottom:2.6rem}
-  .sec-head .kicker{font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
-    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  h2{font-size:clamp(1.9rem,4.5vw,2.7rem);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin:.5rem 0 .7rem}
-  .sec-head p{color:var(--muted)}
-
-  /* ---------- app cards ---------- */
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem}
-  @media(max-width:820px){.grid{grid-template-columns:1fr}}
-  .card{position:relative;border:1px solid var(--card-border);background:var(--card);
-    border-radius:var(--radius);padding:1.9rem;overflow:hidden;
-    transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
-  .card::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none;
-    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--glow,rgba(180,92,255,.16)),transparent 65%)}
-  .card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.2)}
-  .card:hover::before{opacity:1}
-  .card.wide{grid-column:1/-1}
-  .icon{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;margin-bottom:1.25rem;
-    box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35)}
-  .icon svg{width:32px;height:32px}
-  .i-waller{background:linear-gradient(135deg,#ff7a59,#ff4d8d 55%,#b45cff)}
-  .i-lectro{background:linear-gradient(135deg,#ffb03a,#ff7a59)}
-  .i-dazzle{background:linear-gradient(135deg,#2dd4ff,#6d4dff)}
-  .i-labroxy{background:linear-gradient(135deg,#fc6d26,#e24329 60%,#a51c5c)}
-  .i-extbox{background:linear-gradient(135deg,#2ee6a8,#0e9bb8)}
-  .card h3{font-size:1.42rem;font-weight:780;letter-spacing:-.015em;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
-  .badge{font-size:.72rem;font-weight:700;letter-spacing:.05em;padding:.24rem .65rem;border-radius:999px;
-    border:1px solid rgba(45,212,255,.45);color:#8fe6ff;background:rgba(45,212,255,.08)}
-  .badge.users{border-color:rgba(255,176,58,.45);color:#ffd08a;background:rgba(255,176,58,.08)}
-  .card p{color:var(--muted);margin:.65rem 0 1.2rem;max-width:52ch}
-  .tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.5rem;list-style:none}
-  .tags li{font-size:.8rem;color:var(--muted);border:1px solid var(--card-border);
-    padding:.26rem .7rem;border-radius:999px;background:rgba(255,255,255,.03)}
-  .card .btn{position:relative;z-index:1}
-
-  /* ---------- principles ---------- */
-  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
-  @media(max-width:820px){.principles{grid-template-columns:1fr}}
-  .principle{border:1px solid var(--card-border);background:var(--card);border-radius:var(--radius);padding:1.7rem}
-  .principle .num{font-size:.85rem;font-weight:800;letter-spacing:.12em;
-    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .principle h3{font-size:1.15rem;margin:.55rem 0 .45rem}
-  .principle p{color:var(--muted);font-size:.97rem}
-
-  /* ---------- fdroid banner ---------- */
-  .banner{position:relative;border-radius:28px;padding:3rem 2.2rem;text-align:center;overflow:hidden;
-    border:1px solid rgba(255,255,255,.14);
-    background:linear-gradient(120deg,rgba(255,122,89,.16),rgba(180,92,255,.18) 50%,rgba(45,212,255,.16))}
-  .banner h2{margin-top:0}
-  .banner p{color:var(--muted);max-width:600px;margin:0 auto 1.8rem}
-
-  footer{border-top:1px solid rgba(255,255,255,.07);padding:2.6rem 0 3rem;margin-top:2rem}
-  .foot{display:flex;justify-content:space-between;align-items:center;gap:1.2rem;flex-wrap:wrap;color:var(--faint);font-size:.93rem}
-  .foot a{color:var(--muted);text-decoration:none}
-  .foot a:hover{color:var(--text)}
-
-  /* ---------- reveal ---------- */
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
-  .reveal.in{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
-    html{scroll-behavior:auto}
-    .reveal{opacity:1;transform:none}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+  a{color:var(--ink);text-decoration-color:var(--line);text-underline-offset:3px}
+  a:hover{text-decoration-color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+  header{border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:baseline;justify-content:space-between;padding:20px 0}
+  .wordmark{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:700;text-decoration:none}
+  .wordmark span{color:var(--accent)}
+  .nav nav{display:flex;gap:28px;font-size:15px}
+  .nav nav a{text-decoration:none;color:var(--ink-soft)}
+  .nav nav a:hover{color:var(--ink)}
+  .intro{padding:72px 0 56px}
+  h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(36px,6vw,54px);
+    line-height:1.12;font-weight:700;letter-spacing:-.01em;max-width:16em;
   }
+  .intro p{margin-top:24px;max-width:36em;color:var(--ink-soft);font-size:19px}
+  .intro p strong{color:var(--ink);font-weight:600}
+  .actions{margin-top:36px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+  .btn-primary{
+    display:inline-block;background:var(--ink);color:var(--paper);
+    padding:12px 24px;border-radius:6px;text-decoration:none;
+    font-size:16px;font-weight:600;
+  }
+  .btn-primary:hover{background:var(--accent);color:#fff}
+  .btn-quiet{font-size:16px;color:var(--ink-soft)}
+  section{padding:16px 0 64px}
+  h2{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:28px;font-weight:700;
+    padding-bottom:16px;margin-bottom:8px;
+    border-bottom:2px solid var(--ink);
+  }
+  .apps{list-style:none}
+  .app{display:grid;grid-template-columns:220px 1fr;gap:32px;padding:32px 0;border-bottom:1px solid var(--line)}
+  .app h3{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:700;line-height:1.25}
+  .app .meta{margin-top:8px;font-size:14px;color:var(--ink-soft);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  .app p{color:var(--ink-soft);max-width:34em}
+  .app .links{margin-top:16px;font-size:15px;display:flex;gap:20px;flex-wrap:wrap}
+  .note{color:var(--accent);font-weight:600}
+  .about p{color:var(--ink-soft);max-width:38em;margin-top:20px}
+  .about p strong{color:var(--ink)}
+  footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:15px;color:var(--ink-soft)}
+  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  footer a{color:var(--ink-soft)}
+  @media (max-width:640px){
+    .intro{padding:48px 0 40px}
+    .app{grid-template-columns:1fr;gap:12px;padding:28px 0}
+    .nav nav{gap:20px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<a class="skip" href="#apps">Skip to apps</a>
-<div class="aurora" aria-hidden="true"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div></div>
-<div class="grain" aria-hidden="true"></div>
-
 <header>
-  <div class="wrap">
+  <div class="wrap nav">
+    <a class="wordmark" href="/">Sionque<span>.</span></a>
     <nav aria-label="Main">
-      <a class="brand" href="#top" aria-label="Sionque home">
-        <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a59"/><stop offset=".5" stop-color="#b45cff"/><stop offset="1" stop-color="#2dd4ff"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="rgba(255,255,255,.06)"/><text x="32" y="45" font-family="Arial,sans-serif" font-size="38" font-weight="700" text-anchor="middle" fill="url(#lg)">S</text></svg>
-        Sionque
-      </a>
-      <div class="navlinks">
-        <a href="#apps">Apps</a>
-        <a href="#principles">Principles</a>
-        <a href="#fdroid">F-Droid</a>
-        <a class="btn" href="https://github.com/Pankaj-Meharchandani" target="_blank" rel="noopener">
-          <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          GitHub
-        </a>
-      </div>
+      <a href="#apps">Apps</a>
+      <a href="#about">About</a>
+      <a href="https://github.com/Pankaj-Meharchandani">GitHub</a>
     </nav>
   </div>
 </header>
-
-<main id="top">
-  <div class="wrap">
-    <section class="hero" aria-labelledby="hero-title">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Independent Android label</p>
-      <h1 id="hero-title">Apps with<br><span class="grad-text">a little colour</span><br>in them.</h1>
-      <p class="lede">Sionque is a one-person Android studio building beautiful, focused, open-source apps — from gradient wallpapers to a calmer home screen.</p>
-      <div class="cta">
-        <a class="btn primary" href="#apps">Explore the apps</a>
-        <a class="btn" href="https://github.com/Pankaj-Meharchandani" target="_blank" rel="noopener">View on GitHub</a>
-      </div>
-      <div class="stats" role="list" aria-label="Highlights">
-        <div class="stat" role="listitem"><b>5</b><span>Android apps</span></div>
-        <div class="stat" role="listitem"><b>13k+</b><span>Waller users</span></div>
-        <div class="stat" role="listitem"><b>1k+</b><span>Lectro downloads</span></div>
-        <div class="stat" role="listitem"><b>100%</b><span>Open source</span></div>
-      </div>
-    </section>
-
-    <section id="apps" aria-labelledby="apps-title">
-      <div class="sec-head reveal">
-        <p class="kicker">The catalogue</p>
-        <h2 id="apps-title">Five apps, one obsession with detail</h2>
-        <p>Every Sionque app starts as a personal itch and ships as open source. Source, issues and releases live on GitHub.</p>
-      </div>
-
-      <div class="grid">
-        <article class="card wide reveal" style="--glow:rgba(255,77,141,.18)">
-          <div class="icon i-waller" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2.2"/><path d="M3 17l5-4 4 3 3.5-2.6L21 17"/></svg>
-          </div>
-          <h3>Waller <span class="badge users">13k+ users</span> <span class="badge">Coming to F-Droid</span></h3>
-          <p>The flagship. A gradient wallpaper app that turns your home screen into a piece of art — rich colour blends, endlessly remixable, made to be stared at.</p>
-          <ul class="tags"><li>Wallpapers</li><li>Gradients</li><li>Personalisation</li></ul>
-          <a class="btn" href="https://github.com/Pankaj-Meharchandani/Waller" target="_blank" rel="noopener">Waller on GitHub ↗</a>
-        </article>
-
-        <article class="card reveal" style="--glow:rgba(255,176,58,.16)">
-          <div class="icon i-lectro" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2.5 8.5 12 13l9.5-4.5L12 4Z"/><path d="M6 10.8V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.2"/><path d="M21.5 8.5V15"/></svg>
-          </div>
-          <h3>Lectro <span class="badge users">1k+ downloads</span></h3>
-          <p>A student companion that keeps class schedules, attendance, notes, assignments and exams in one calm place — so the semester stops feeling like chaos.</p>
-          <ul class="tags"><li>Schedule</li><li>Attendance</li><li>Notes</li><li>Exams</li></ul>
-          <a class="btn" href="https://github.com/Pankaj-Meharchandani/Lectro" target="_blank" rel="noopener">Lectro on GitHub ↗</a>
-        </article>
-
-        <article class="card reveal" style="--glow:rgba(45,212,255,.16)">
-          <div class="icon i-dazzle" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><path d="M13 16.5h7M16.5 13v7"/></svg>
-          </div>
-          <h3>Dazzle Launcher <span class="badge">Coming to F-Droid</span></h3>
-          <p>A calmer launcher that gently shuffles your apps, breaking muscle-memory loops so opening your phone becomes a choice again, not a reflex.</p>
-          <ul class="tags"><li>Launcher</li><li>Digital wellbeing</li><li>Minimal</li></ul>
-          <a class="btn" href="https://github.com/Pankaj-Meharchandani/Dazzle_Launcher" target="_blank" rel="noopener">Dazzle on GitHub ↗</a>
-        </article>
-
-        <article class="card reveal" style="--glow:rgba(252,109,38,.16)">
-          <div class="icon i-labroxy" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 8.6v6.8M18 10.6c0 4-6 3.4-9.4 5.2"/></svg>
-          </div>
-          <h3>Labroxy <span class="badge">Coming to F-Droid</span></h3>
-          <p>A native Android GitLab client for gitlab.com and self-managed instances — your projects, merge requests and pipelines, properly at home on mobile.</p>
-          <ul class="tags"><li>GitLab client</li><li>Developer tools</li><li>Self-managed</li></ul>
-          <a class="btn" href="https://github.com/Pankaj-Meharchandani/Labroxy" target="_blank" rel="noopener">Labroxy on GitHub ↗</a>
-        </article>
-
-        <article class="card reveal" style="--glow:rgba(46,230,168,.15)">
-          <div class="icon i-extbox" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M4 14a8 8 0 1 1 16 0"/><path d="M12 14l4.2-4.2"/><circle cx="12" cy="14" r="1.4" fill="#fff" stroke="none"/><path d="M4 20h16"/></svg>
-          </div>
-          <h3>Extension Box <span class="badge">Coming to F-Droid</span></h3>
-          <p>A system-monitoring and device-utility toolbox: live telemetry, a privacy &amp; permission audit, a debloater, and widgets that keep your phone honest.</p>
-          <ul class="tags"><li>Telemetry</li><li>Privacy audit</li><li>Debloater</li><li>Widgets</li></ul>
-          <a class="btn" href="https://github.com/Pankaj-Meharchandani/ExtensionBox" target="_blank" rel="noopener">Extension Box on GitHub ↗</a>
-        </article>
-      </div>
-    </section>
-
-    <section id="principles" aria-labelledby="principles-title">
-      <div class="sec-head reveal">
-        <p class="kicker">How Sionque builds</p>
-        <h2 id="principles-title">Small apps, made properly</h2>
-      </div>
-      <div class="principles">
-        <div class="principle reveal">
-          <p class="num">01</p>
-          <h3>Focused by design</h3>
-          <p>Each app does one job and does it beautifully. No feature soup, no dark patterns, no bloat competing for your attention.</p>
-        </div>
-        <div class="principle reveal">
-          <p class="num">02</p>
-          <h3>Open source, always</h3>
-          <p>The code is public on GitHub — read it, fork it, learn from it, or help make it better. Transparency is part of the product.</p>
-        </div>
-        <div class="principle reveal">
-          <p class="num">03</p>
-          <h3>Colour is a feature</h3>
-          <p>From Waller's gradients to this very page, Sionque believes software should feel alive. Utility and delight are not enemies.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="fdroid" aria-labelledby="fdroid-title">
-      <div class="banner reveal">
-        <h2 id="fdroid-title">Coming to <span class="grad-text">F-Droid</span></h2>
-        <p>Waller, Dazzle Launcher, Labroxy and Extension Box have been submitted to F-Droid and are currently in review. Once published, they'll be installable straight from the free-and-open-source app store.</p>
-        <a class="btn primary" href="https://github.com/Pankaj-Meharchandani" target="_blank" rel="noopener">Follow progress on GitHub</a>
-      </div>
-    </section>
+<main class="wrap">
+  <div class="intro">
+    <h1>Android apps, built by one person in India.</h1>
+    <p>I'm <strong>Pankaj Meharchandani</strong> — a designer and custom ROM developer. Sionque is where I publish the apps I make for my own phone first, then keep improving because other people started using them.</p>
+    <div class="actions">
+      <a class="btn-primary" href="#apps">See the apps</a>
+      <a class="btn-quiet" href="https://github.com/Pankaj-Meharchandani">Source code on GitHub</a>
+    </div>
   </div>
+  <section id="apps" aria-labelledby="apps-heading">
+    <h2 id="apps-heading">The apps</h2>
+    <ul class="apps">
+      <li class="app">
+        <div>
+          <h3>Waller</h3>
+          <p class="meta">wallpapers · in.sionque.waller</p>
+        </div>
+        <div>
+          <p>A gradient wallpaper app. Pick two colours, adjust the angle, set it as your wallpaper — that's the whole idea, done carefully. It now has over 13,000 active users, which still surprises me.</p>
+          <p class="links">
+            <a href="https://github.com/Pankaj-Meharchandani/Waller">GitHub</a>
+            <span class="note">F-Droid release in review</span>
+          </p>
+        </div>
+      </li>
+      <li class="app">
+        <div>
+          <h3>Lectro</h3>
+          <p class="meta">for students</p>
+        </div>
+        <div>
+          <p>Class schedule, attendance, notes, assignments and exams in one place, so a student doesn't need five apps and a paper diary. Over 1,000 downloads so far.</p>
+          <p class="links">
+            <a href="https://github.com/Pankaj-Meharchandani/Lectro">GitHub</a>
+          </p>
+        </div>
+      </li>
+      <li class="app">
+        <div>
+          <h3>Dazzle Launcher</h3>
+          <p class="meta">launcher · in.sionque.dazzle</p>
+        </div>
+        <div>
+          <p>A home screen that shuffles your apps around, so opening the same app out of habit takes a second longer. That second is usually enough to put the phone back down.</p>
+          <p class="links">
+            <a href="https://github.com/Pankaj-Meharchandani/Dazzle_Launcher">GitHub</a>
+            <span class="note">F-Droid release in review</span>
+          </p>
+        </div>
+      </li>
+      <li class="app">
+        <div>
+          <h3>Labroxy</h3>
+          <p class="meta">gitlab client · in.sionque.labroxy</p>
+        </div>
+        <div>
+          <p>A native Android client for GitLab — merge requests, issues and pipelines without fighting the mobile website. Works with gitlab.com and self-managed instances; your token stays on your phone.</p>
+          <p class="links">
+            <a href="https://github.com/Pankaj-Meharchandani/Labroxy">GitHub</a>
+            <span class="note">F-Droid release in review</span>
+          </p>
+        </div>
+      </li>
+      <li class="app">
+        <div>
+          <h3>Extension Box</h3>
+          <p class="meta">device tools · in.sionque.extensionbox</p>
+        </div>
+        <div>
+          <p>System monitoring and device utilities in one toolbox: battery, CPU, RAM and network telemetry, a privacy and permission audit, a Shizuku/ADB debloater, widgets and CSV export.</p>
+          <p class="links">
+            <a href="https://github.com/Pankaj-Meharchandani/ExtensionBox">GitHub</a>
+            <span class="note">F-Droid release in review</span>
+          </p>
+        </div>
+      </li>
+    </ul>
+  </section>
+  <section class="about" id="about" aria-labelledby="about-heading">
+    <h2 id="about-heading">About</h2>
+    <p>I make posters as a freelancer, build custom ROMs and kernels for my own phone, and write these apps in between. <strong>Everything here is open source</strong> — if an app does something you don't like, the code is right there to check.</p>
+    <p>Bug reports and ideas are welcome on each app's GitHub page. I read all of them, even if replies take a while.</p>
+  </section>
 </main>
-
 <footer>
-  <div class="wrap foot">
-    <p>© <span id="year">2027</span> Sionque · sionque.in</p>
-    <p>Built with gradients · <a href="https://github.com/Pankaj-Meharchandani" target="_blank" rel="noopener">github.com/Pankaj-Meharchandani</a></p>
+  <div class="wrap">
+    <span>© 2027 Pankaj Meharchandani · Sionque</span>
+    <a href="https://github.com/Pankaj-Meharchandani">github.com/Pankaj-Meharchandani</a>
   </div>
 </footer>
-
-<script>
-(function(){
-  "use strict";
-  document.getElementById("year").textContent = new Date().getFullYear();
-
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // Scroll reveal
-  var els = document.querySelectorAll(".reveal");
-  if (reduced || !("IntersectionObserver" in window)) {
-    els.forEach(function(el){ el.classList.add("in"); });
-  } else {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    els.forEach(function(el){ io.observe(el); });
-  }
-
-  // Card pointer glow
-  if (!reduced && window.matchMedia("(pointer: fine)").matches) {
-    document.querySelectorAll(".card").forEach(function(card){
-      card.addEventListener("pointermove", function(ev){
-        var r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", ((ev.clientX - r.left) / r.width * 100) + "%");
-        card.style.setProperty("--my", ((ev.clientY - r.top) / r.height * 100) + "%");
-      });
-    });
-  }
-})();
-</script>
 </body>
 </html>
