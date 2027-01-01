@@ -10,7 +10,7 @@
 <meta property="og:description" content="Waller, Lectro, Dazzle Launcher, Labroxy and Extension Box. Open-source Android apps from Sionque.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sionque.in/">
-<link rel="icon" href="assets/waller.webp">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
   :root{
     --bg:#faf9f7;
@@ -41,8 +41,8 @@
   .nav nav a:hover{color:var(--ink)}
 
   .hero{padding:80px 0 64px}
-  .hero h1{font-size:clamp(56px,10vw,96px);line-height:1;font-weight:800;letter-spacing:-.04em}
-  .hero h1 span{color:var(--accent)}
+  .hero h1{line-height:0}
+  .hero h1 img{width:min(560px,100%);height:auto;display:block}
   .hero p{margin-top:24px;max-width:34em;font-size:20px;color:var(--ink-soft)}
   .hero-logos{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap}
   .hero-logos img{width:64px;height:64px;border-radius:14px;display:block}
@@ -101,7 +101,7 @@
 </header>
 <main class="wrap">
   <div class="hero">
-    <h1>Sionque<span>.</span></h1>
+    <h1><img src="assets/logo.svg" alt="Sionque" width="816" height="198"></h1>
     <p>An independent software brand publishing Android apps. Five apps so far, every one of them open source.</p>
     <div class="hero-logos" aria-hidden="true">
       <img src="assets/waller.webp" alt="" width="64" height="64">
